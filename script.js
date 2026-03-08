@@ -1,13 +1,20 @@
 function addTask() {
     let input = document.getElementById("taskInput");
+    let deadline = document.getElementById("deadlineInput");
+
     let taskText = input.value;
+    let deadlineDate = deadline.value;
 
     if (taskText === "") return;
 
     let li = document.createElement("li");
 
     li.innerHTML = `
+<div class="task-info">
 <span onclick="toggleTask(this)">${taskText}</span>
+<small>Deadline: ${deadlineDate}</small>
+</div>
+
 <div>
 <button onclick="editTask(this)">✏️</button>
 <button onclick="deleteTask(this)">❌</button>
@@ -17,6 +24,7 @@ function addTask() {
     document.getElementById("taskList").appendChild(li);
 
     input.value = "";
+    deadline.value = "";
 }
 
 function deleteTask(btn) {
